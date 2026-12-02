@@ -25,3 +25,7 @@ customer-service:
 
 fraud-detection-service:
   url: ${FRAUD_DETECTION_SERVICE_URL}
+logging:
+  pattern:
+    # Logging pattern containing traceId and spanId; no longer provided through Sleuth by default
+    level: '%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]'
