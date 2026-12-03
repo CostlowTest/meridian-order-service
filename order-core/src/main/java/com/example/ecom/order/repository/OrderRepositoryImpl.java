@@ -2,11 +2,11 @@ package com.example.ecom.order.repository;
 
 import com.example.ecom.order.model.Order;
 import com.example.ecom.order.model.QOrder;
-import com.mysema.query.jpa.impl.JPAQuery;
+import com.querydsl.jpa.impl.JPAQueryFactory;
 import org.springframework.stereotype.Repository;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.List;
 
 @Repository
@@ -18,10 +18,10 @@ public class OrderRepositoryImpl implements OrderRepositoryCustom {
     @Override
     public List<Order> findOrdersByCustomerId(Long customerId) {
         QOrder qOrder = QOrder.order;
-        JPAQuery query = new JPAQuery(entityManager);
+        JPAQueryFactory query = new JPAQueryFactory(entityManager);
 
-        return query.from(qOrder)
+        return query.selectFrom(qOrder)
                 .where(qOrder.customerId.eq(customerId))
-                .list(qOrder);
+                .fetch();
     }
 }

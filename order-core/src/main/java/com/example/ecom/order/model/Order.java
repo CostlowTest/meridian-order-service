@@ -1,6 +1,6 @@
 package com.example.ecom.order.model;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.List;
 
